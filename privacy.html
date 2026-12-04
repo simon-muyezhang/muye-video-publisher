@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Muye Video Publisher</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #334155;
+      --link: #1d4ed8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 13.5px;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 24px 24px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .brand { font-size: 17px; font-weight: 700; }
+    nav { display: flex; gap: 18px; font-size: 13px; font-weight: 600; }
+    nav a { color: #475569; text-decoration: none; }
+    nav a.active, nav a:hover { color: var(--text); text-decoration: underline; }
+    .doc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+    .doc-head {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    h1 { font-size: 20px; font-weight: 700; }
+    .meta { font-size: 12px; color: #475569; }
+    .section { margin-bottom: 11px; }
+    .section:last-child { margin-bottom: 0; }
+    h2 { font-size: 14px; font-weight: 700; margin-bottom: 3px; color: var(--text); }
+    p, li { color: var(--muted); font-size: 13px; }
+    ul { padding-left: 18px; margin-top: 3px; display: flex; flex-direction: column; gap: 2px; }
+    a { color: var(--link); text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: var(--text);
+    }
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Muye Video Publisher</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="privacy.html" class="active">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </header>
+
+    <main class="doc">
+      <div class="doc-head">
+        <h1>Privacy Policy — Muye Video Publisher</h1>
+        <span class="meta">Effective Date: December 4, 2026 &nbsp;|&nbsp; Owner: Muye Zhang (<code>muyezhang@gmail.com</code>)</span>
+      </div>
+
+      <div class="callout">
+        <strong>YouTube API Services Notice:</strong> Muye Video Publisher uses <strong>YouTube API Services</strong> exclusively as a private local CLI tool for creator Muye Zhang to manage five owned-and-operated YouTube channels. By using this tool, you acknowledge and agree to the
+        <a href="https://www.youtube.com/t/terms">YouTube Terms of Service (https://www.youtube.com/t/terms)</a> and the
+        <a href="http://www.google.com/policies/privacy">Google Privacy Policy (http://www.google.com/policies/privacy)</a>.
+      </div>
+
+      <div class="section">
+        <h2>1. Scope &amp; Non-Public Internal Use</h2>
+        <p>
+          Muye Video Publisher is not a public web application or commercial SaaS. It runs solely on the creator's local Windows workstation to manage the creator's own channels (<code>@老张每日科技分享</code>, <code>@LittleCodeHero</code>, <code>@创业热榜</code>, <code>@SimonStartupRank</code>, <code>@simonzstory</code>). No third-party users may sign in or submit data.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>2. Data Accessed via YouTube API Services</h2>
+        <p>Using OAuth 2.0 scopes (<code>https://www.googleapis.com/auth/youtube.upload</code> and <code>https://www.googleapis.com/auth/youtube.force-ssl</code>), the tool accesses only the API resources needed for channel publishing and engagement:</p>
+        <ul>
+          <li><strong>Channel Verification:</strong> Reading authenticated channel ID and title via <code>channels.list(mine=true)</code> to prevent cross-channel uploads.</li>
+          <li><strong>Video Publishing &amp; Metadata:</strong> Uploading scheduled/private videos (<code>videos.insert</code>), reading processing status (<code>videos.list</code>), updating metadata (<code>videos.update</code>), setting thumbnails (<code>thumbnails.set</code>), and managing playlists (<code>playlists.list</code>, <code>playlistItems.list</code>, <code>playlistItems.insert</code>).</li>
+          <li><strong>Comments &amp; Replies:</strong> Reading recent video comment threads (<code>commentThreads.list</code>), posting scheduled first comments (<code>commentThreads.insert</code>), and posting creator replies (<code>comments.insert</code>).</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>3. Local Storage, Zero Third-Party Sharing &amp; Zero Monetization</h2>
+        <p>
+          All OAuth 2.0 credentials (<code>state/tokens/</code>) and operational state files (<code>state/uploads/</code>, <code>pending_first_comments.json</code>, <code>comment_engagement_state.json</code>) are stored strictly locally on the creator's workstation. We do <strong>not</strong> operate any remote database, do <strong>not</strong> collect personal data from external users, and do <strong>not</strong> sell, rent, share, or disclose any YouTube API data to third parties or advertisers.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>4. Data Retention &amp; Deletion Policy</h2>
+        <p>
+          Local state records (video IDs, file hashes, and replied comment IDs) are retained solely for idempotency—to prevent duplicate video uploads and duplicate comment replies—and are refreshed or purged immediately upon local file deletion by the creator.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>5. Revoking API Access &amp; Deleting Credentials</h2>
+        <p>
+          You can revoke Muye Video Publisher's access to YouTube data at any time via the Google Security Settings page:
+          <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.
+          Upon revocation, all local OAuth token files in <code>state/tokens/</code> and local state logs can be deleted immediately from the local workstation.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>6. Contact Information</h2>
+        <p>
+          For any privacy or YouTube API compliance inquiries, contact Muye Zhang at <a href="mailto:muyezhang@gmail.com">muyezhang@gmail.com</a>.
+        </p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

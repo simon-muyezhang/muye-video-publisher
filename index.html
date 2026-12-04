@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muye Video Publisher — Creator Publishing CLI</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f172a;
+      --badge-bg: #eff6ff;
+      --badge-fg: #1d4ed8;
+      --yt-red: #ff0000;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 24px 24px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      border: 1px solid #bfdbfe;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    nav a:hover, nav a.active {
+      color: var(--text);
+      text-decoration: underline;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .hero-main { flex: 1; }
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 13.5px;
+      max-width: 720px;
+    }
+    .yt-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .yt-badge-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+    .yt-badge-top {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .yt-badge-main {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .card h2 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .card li strong {
+      color: var(--text);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .footer-links a {
+      color: #1d4ed8;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-title">Muye Video Publisher</span>
+        <span class="pill">Internal Creator Tool</span>
+      </div>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-main">
+        <h1>Private Local CLI for Owned Channel Publishing &amp; Engagement</h1>
+        <p>
+          <strong>Muye Video Publisher</strong> is a private, local Python command-line tool operated exclusively by creator
+          <strong>Muye Zhang</strong> (<code>muyezhang@gmail.com</code>) to manage five owned-and-operated channels.
+          It is not open to the public, serves no third-party users, displays no ads, and generates zero revenue from the API client.
+        </p>
+      </div>
+      <div class="yt-badge" aria-label="Developed with YouTube API Services">
+        <svg width="32" height="22" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="YouTube icon">
+          <rect width="32" height="22" rx="5.5" fill="#FF0000"/>
+          <path d="M13 6.5L21.5 11L13 15.5V6.5Z" fill="#FFFFFF"/>
+        </svg>
+        <div class="yt-badge-text">
+          <span class="yt-badge-top">Developed with YouTube</span>
+          <span class="yt-badge-main">Uses YouTube API Services</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Core Capabilities</h2>
+        <ul>
+          <li><strong>Scheduled Private Uploads:</strong> Submits pre-produced videos as <code>private</code> with scheduled <code>publishAt</code> slots via <code>videos.insert</code>.</li>
+          <li><strong>Metadata &amp; Playlists:</strong> Sets custom thumbnails (<code>thumbnails.set</code>), assigns playlists (<code>playlistItems.insert</code>), and updates descriptions.</li>
+          <li><strong>First Comment Queue:</strong> Posts creator interactive pinned prompts (<code>commentThreads.insert</code>) only after a video becomes public.</li>
+          <li><strong>Viewer Comment Replies:</strong> Scans recent channel comments and posts creator replies (<code>comments.insert</code>) with strict deduplication.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>5 Owned Channels Managed</h2>
+        <ul>
+          <li><strong>cn:</strong> @老张每日科技分享 (<code>UC0O1yrwWcS-o2YuSaNLakiA</code>)</li>
+          <li><strong>en:</strong> @LittleCodeHero (<code>UCb7XiDqApY30HykoDk0snfA</code>)</li>
+          <li><strong>cn2:</strong> @创业热榜 (<code>UCJx1EcFI-9rpne5Vr-fDbLA</code>)</li>
+          <li><strong>en2:</strong> @SimonStartupRank (<code>UCmSPV0cccX2ewUKThPtQEpg</code>)</li>
+          <li><strong>en3:</strong> @simonzstory (<code>UCUdhZZL09f6qBpc__1wAnJA</code>)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>OAuth 2.0 &amp; Data Boundaries</h2>
+        <ul>
+          <li><strong>Minimal Scopes:</strong> Only <code>youtube.upload</code> and <code>youtube.force-ssl</code> via Desktop OAuth 2.0.</li>
+          <li><strong>Identity Guard:</strong> Every command verifies <code>channels.list(mine=true)</code> matches the expected Channel ID before writing.</li>
+          <li><strong>Local Storage Only:</strong> Tokens and upload state remain solely on the creator's workstation—zero external DB or third-party sharing.</li>
+          <li><strong>Revocation:</strong> Access can be revoked anytime via Google Security Settings.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <span><strong>Compliance &amp; Legal:</strong></span>
+        <a href="https://simon-muyezhang.github.io/muye-video-publisher/privacy.html">Privacy Policy (https://simon-muyezhang.github.io/muye-video-publisher/privacy.html)</a>
+        <a href="https://simon-muyezhang.github.io/muye-video-publisher/terms.html">Terms of Service (https://simon-muyezhang.github.io/muye-video-publisher/terms.html)</a>
+      </div>
+      <div class="footer-links">
+        <span><strong>Google &amp; YouTube Policies:</strong></span>
+        <a href="https://www.youtube.com/t/terms">YouTube Terms of Service (https://www.youtube.com/t/terms)</a>
+        <a href="http://www.google.com/policies/privacy">Google Privacy Policy (http://www.google.com/policies/privacy)</a>
+        <span><strong>Contact:</strong> muyezhang@gmail.com</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
